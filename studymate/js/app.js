@@ -34,6 +34,24 @@
     $('#wrong-count').hidden = !n; $('#wrong-count').textContent = n;
   }
 
+  // ---------- 샘플 자료 (API 키 없이 체험·시연) ----------
+  function loadSample() {
+    const sm = window.SM_SAMPLE, st = $('#upload-status');
+    const exist = S().docs.find(d => d.name === sm.name);
+    if (exist) { currentDoc = exist.id; setStatus(st, '샘플 자료가 이미 있어요. [학습하기]를 눌러 보세요.'); return; }
+    try {
+      const id = Store.addDoc(sm.name, sm.pages);
+      Store.setSummary(id, sm.summary);
+      // 미리 만든 문제도 불러올 때 원문과 다시 대조한다
+      const qs = sm.questions.map(q => ({ ...q, id: Store.uid(), docId: id }))
+        .filter(q => { const v = window.SMVerify.verifyQuestion(q, sm.pages); if (v.ok) q.verify = v.method; return v.ok; });
+      Store.addQuestions(id, qs);
+      currentDoc = id;
+      setStatus(st, `🧪 샘플 자료를 불러왔어요. 요약 ${sm.summary.length}개, 근거 검증을 통과한 문제 ${qs.length}개가 준비되어 있어요.`);
+    } catch (e) { setStatus(st, '😥 ' + errMsg(e), true); }
+    renderLibrary();
+  }
+
   // ---------- 자료함 ----------
   async function handleFiles(files) {
     const st = $('#upload-status');
@@ -263,6 +281,7 @@
   // ---------- 이벤트 연결 ----------
   document.querySelectorAll('#nav button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
   document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => show(b.dataset.go)));
+  $('#load-sample').addEventListener('click', loadSample);
   $('#file').addEventListener('change', e => { handleFiles(e.target.files); e.target.value = ''; });
   const drop = $('#drop');
   ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));

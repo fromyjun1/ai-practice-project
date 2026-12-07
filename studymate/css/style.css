@@ -94,8 +94,9 @@ select, input[type=text], input[type=password] { border: 1px solid var(--line); 
 .checklist label { display: flex; gap: 10px; align-items: center; padding: 6px 0; }
 .form label { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; font-weight: 600; }
 
-dialog { border: none; border-radius: 16px; width: min(92vw, 720px); max-height: 80vh; padding: 0; }
+dialog { margin: auto; border: none; border-radius: 16px; width: min(92vw, 720px); max-height: 80vh; padding: 0; }
 dialog::backdrop { background: rgba(20, 30, 60, .45); }
 .dialog-body { padding: 22px; }
 .page-text { white-space: pre-wrap; font-size: 14px; color: #343a40; margin-top: 10px; max-height: 60vh; overflow: auto; }
 .page-text mark { background: #fff3bf; }
+.sample-row { justify-content: flex-end; margin-top: 10px; }
