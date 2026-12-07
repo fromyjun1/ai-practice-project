@@ -56,7 +56,7 @@
     } catch { throw new AIError('AI 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.'); }
     if (res.status === 401) throw new AIError('API 키가 올바르지 않아요. [설정]에서 다시 확인해 주세요.');
     if (res.status === 402) throw new AIError('이 모델을 쓰려면 크레딧이 필요해요. [설정]에서 무료 모델(:free)로 바꿔 주세요.');
-    if (res.status === 404) throw new AIError('모델을 찾을 수 없어요. [설정]의 모델 이름을 확인해 주세요.');
+    if (res.status === 404) throw new AIError('모델을 찾을 수 없어요. 무료 제공이 끝난 모델일 수 있어요. [설정]의 모델 칸에 openrouter/free 를 넣어 보세요.');
     if (res.status === 429) throw new AIError('무료 모델 사용 한도를 넘었어요. 1분쯤 뒤에 다시 시도해 주세요.');
     if (!res.ok) throw new AIError(`AI 요청이 실패했어요. (오류 ${res.status})`);
     const data = await res.json().catch(() => null);

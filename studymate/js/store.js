@@ -9,7 +9,7 @@
     questions: {},       // { docId: [{ id, question, options, answer, explanation, page, quote, verify }] }
     attempts: [],        // [{ qid, docId, correct, at, mode }]
     wrong: [],           // [qid] 오답 노트
-    settings: { apiKey: '', model: 'deepseek/deepseek-chat-v3.1:free' },
+    settings: { apiKey: '', model: 'openrouter/free' },
   });
 
   class StorageFullError extends Error {}
@@ -27,6 +27,8 @@
 
   let state = Object.assign(empty(), read(STATE_KEY, {}));
   state.settings = Object.assign(empty().settings, state.settings);
+  // 무료 제공이 끝난 예전 기본 모델은 자동으로 무료 모델 라우터로 바꾼다
+  if (state.settings.model === 'deepseek/deepseek-chat-v3.1:free') state.settings.model = 'openrouter/free';
   const save = () => write(STATE_KEY, state);
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 

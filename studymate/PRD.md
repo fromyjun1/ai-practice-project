@@ -40,7 +40,7 @@ AI가 만든 모든 퀴즈는 **근거 페이지 번호와 원문 인용**을 �
 ## 6. 기술 요구사항
 - 단일 폴더 정적 웹앱: `index.html`, `css/style.css`, `js/*.js`
 - PDF: pdf.js 3.11 (CDN), 쪽별 텍스트 보존
-- AI: OpenRouter `chat/completions`, 기본 모델 `deepseek/deepseek-chat-v3.1:free` (설정에서 변경 가능)
+- AI: OpenRouter `chat/completions`, 기본 모델 `openrouter/free`: 그때 사용 가능한 무료 모델로 자동 연결 (설정에서 변경 가능). 처음 기본값이던 `deepseek/deepseek-chat-v3.1:free`는 2026-12-08 실제 테스트에서 404(모델 없음)가 나서 변경
 - 응답 형식: JSON 강제, 파싱 실패 시 한 번 재시도
 - 긴 자료: 쪽 단위로 약 12,000자씩 나눠 처리
 - 저장: localStorage (자료 텍스트, 요약, 퀴즈, 풀이 기록). 용량 초과 시 안내
