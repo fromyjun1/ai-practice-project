@@ -21,5 +21,6 @@
 | [docs/04-topic-presentation-slides.md](docs/04-topic-presentation-slides.md) | 5분 주제 발표 슬라이드별 내용 (**예시 주제**) |
 | [templates/topic-presentation-template.md](templates/topic-presentation-template.md) | 주제 발표 필수 7항목 템플릿 |
 | [templates/ai-collaboration-log.md](templates/ai-collaboration-log.md) | AI 협업 기록 양식 (진행 과정 기록용) |
+| [logs/2026-12-08-ai-collaboration-log.md](logs/2026-12-08-ai-collaboration-log.md) | 12월 8일 AI 협업 기록 (실제 진행 내용) |
 
 > `docs/03`, `docs/04`의 주제(StudyMate: 강의자료 복습 도우미)는 공고 조건에 맞춰 만든 **예시**입니다. 실제 주제는 직접 정해서 바꿔 주세요.
