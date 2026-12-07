@@ -6,6 +6,7 @@
 
 ## 🚀 프로젝트: StudyMate — 강의자료 PDF로 만드는 AI 복습 도우미
 강의자료 PDF를 올리면 쪽 번호가 붙은 요약과 **근거가 자동 검증된** 복습 퀴즈를 만들어 주는 웹앱입니다.
+▶ **바로 실행: https://fromyjun1.github.io/ai-practice-project/studymate/** (설치 없이 브라우저에서 열림)
 👉 [studymate/](studymate) (실행 방법·기능·테스트) · [PRD](studymate/PRD.md) · [협업 기록](logs/term-project-log.md)
 
 ## 공고 핵심 요약

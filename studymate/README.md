@@ -7,6 +7,9 @@ AI가 문제마다 제시한 원문 인용이 실제 PDF에 있는지 **코드�
 - 기획서: [PRD.md](PRD.md) · 단계별 프롬프트: [prompts.md](prompts.md)
 
 ## 실행 방법
+**바로 실행:** https://fromyjun1.github.io/ai-practice-project/studymate/ (설치 없이 브라우저에서 열림)
+
+내려받아 실행하려면:
 1. `studymate` 폴더를 내려받고 `index.html`을 크롬이나 엣지로 엽니다. 설치는 필요 없지만 인터넷 연결은 필요합니다.
 2. **⚙️ 설정**에 OpenRouter API 키를 입력합니다. 키는 openrouter.ai → Keys에서 발급하고, 이 브라우저에만 저장됩니다.
 3. **📂 자료함**에 강의자료 PDF를 올리고 **[학습하기]**를 누릅니다.
