@@ -4,6 +4,10 @@
 
 > 1~15강 실습 결과물은 👉 [final-project-results](https://github.com/fromyjun1/final-project-results)
 
+## 🚀 프로젝트: StudyMate — 강의자료 PDF로 만드는 AI 복습 도우미
+강의자료 PDF를 올리면 쪽 번호가 붙은 요약과 **근거가 자동 검증된** 복습 퀴즈를 만들어 주는 웹앱입니다.
+👉 [studymate/](studymate) (실행 방법·기능·테스트) · [PRD](studymate/PRD.md) · [협업 기록](logs/term-project-log.md)
+
 ## 공고 핵심 요약
 - **1인 1프로젝트**, 자유 주제. 생성형 AI 도구를 실질적으로 활용해야 함
 - 결과물만큼 **AI와 협업한 과정**(프롬프트 → 결과 → 검토 → 수정)의 기록이 중요함
@@ -21,6 +25,8 @@
 | [docs/04-topic-presentation-slides.md](docs/04-topic-presentation-slides.md) | 5분 주제 발표 슬라이드별 내용 (**예시 주제**) |
 | [templates/topic-presentation-template.md](templates/topic-presentation-template.md) | 주제 발표 필수 7항목 템플릿 |
 | [templates/ai-collaboration-log.md](templates/ai-collaboration-log.md) | AI 협업 기록 양식 (진행 과정 기록용) |
-| [logs/2026-12-08-ai-collaboration-log.md](logs/2026-12-08-ai-collaboration-log.md) | 12월 8일 AI 협업 기록 (실제 진행 내용) |
+| [studymate/](studymate) | **텀프로젝트 앱** (코드, PRD, 단계별 프롬프트, 테스트) |
+| [logs/term-project-log.md](logs/term-project-log.md) | **텀프로젝트 AI 협업 기록** |
+| [logs/2026-12-08-ai-collaboration-log.md](logs/2026-12-08-ai-collaboration-log.md) | 12월 8일 저장소 정리 작업 기록 |
 
-> `docs/03`, `docs/04`의 주제(StudyMate: 강의자료 복습 도우미)는 공고 조건에 맞춰 만든 **예시**입니다. 실제 주제는 직접 정해서 바꿔 주세요.
+> `docs/03`, `docs/04`의 StudyMate 주제로 프로젝트를 진행 중입니다.

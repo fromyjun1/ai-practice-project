@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMate — 강의자료 AI 복습 도우미</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">📘 StudyMate <small>강의자료 AI 복습 도우미</small></div>
+  <nav id="nav">
+    <button data-view="library" class="active">📂 자료함</button>
+    <button data-view="study">📖 학습</button>
+    <button data-view="wrong">📝 오답 노트 <span id="wrong-count" class="pill" hidden></span></button>
+    <button data-view="stats">📊 통계</button>
+    <button data-view="mock">🎯 모의고사</button>
+    <button data-view="settings">⚙️ 설정</button>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- 자료함 -->
+  <section id="view-library" class="view active">
+    <div class="hero">
+      <h1>강의자료를 올리면, <em>근거가 확인된</em> 복습 문제를 만들어 드려요.</h1>
+      <p>요약과 퀴즈의 모든 내용에 원문 쪽 번호가 붙고, AI가 인용한 문장이 실제 PDF에 있는지 자동으로 확인합니다.</p>
+    </div>
+    <label id="drop" class="drop">
+      <b>📂 강의자료 PDF를 끌어다 놓거나 클릭해서 선택하세요</b>
+      <span>여러 개를 한 번에 올릴 수 있어요 · 텍스트가 있는 PDF만 가능</span>
+      <input id="file" type="file" accept="application/pdf" multiple hidden>
+    </label>
+    <p id="upload-status" class="status"></p>
+    <div id="doc-list" class="doc-grid"></div>
+  </section>
+
+  <!-- 학습 -->
+  <section id="view-study" class="view">
+    <div class="row">
+      <select id="doc-select"></select>
+      <div class="seg" id="study-tabs">
+        <button data-tab="summary" class="active">요약</button>
+        <button data-tab="quiz">퀴즈</button>
+      </div>
+    </div>
+    <div id="study-empty" class="empty" hidden>먼저 [자료함]에서 강의자료를 올려 주세요.</div>
+    <div id="tab-summary" class="card">
+      <div class="row space"><h2>핵심 요약</h2><button id="make-summary" class="btn primary">요약 만들기</button></div>
+      <p id="summary-status" class="status"></p>
+      <ol id="summary-list" class="summary"></ol>
+    </div>
+    <div id="tab-quiz" class="card" hidden>
+      <div class="row space">
+        <h2>근거 검증 퀴즈</h2>
+        <div class="row">
+          <select id="q-count"><option value="5">5문제</option><option value="10" selected>10문제</option><option value="15">15문제</option></select>
+          <button id="make-quiz" class="btn primary">문제 만들기</button>
+        </div>
+      </div>
+      <p id="quiz-status" class="status"></p>
+      <div id="verify-report"></div>
+      <div class="row space bank">
+        <span id="bank-info"></span>
+        <button id="start-quiz" class="btn">▶ 저장된 문제 풀기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 오답 노트 -->
+  <section id="view-wrong" class="view">
+    <div class="row space"><h2>📝 오답 노트</h2><button id="review-wrong" class="btn primary">오답만 다시 풀기</button></div>
+    <p class="muted">다시 풀어서 맞히면 노트에서 자동으로 빠집니다.</p>
+    <div id="wrong-list"></div>
+  </section>
+
+  <!-- 통계 -->
+  <section id="view-stats" class="view">
+    <h2>📊 학습 통계</h2>
+    <div id="stat-cards" class="stat-cards"></div>
+    <div class="card"><h3>강의별 정답률</h3><div id="stat-bars"></div></div>
+  </section>
+
+  <!-- 모의고사 -->
+  <section id="view-mock" class="view">
+    <h2>🎯 모의고사</h2>
+    <p class="muted">시험 범위에 들어가는 강의를 고르면, 검증된 문제를 섞어서 출제합니다.</p>
+    <div id="mock-docs" class="card checklist"></div>
+    <div class="row">
+      <select id="mock-count"><option value="10">10문항</option><option value="20" selected>20문항</option><option value="30">30문항</option></select>
+      <button id="start-mock" class="btn primary">모의고사 시작</button>
+    </div>
+  </section>
+
+  <!-- 설정 -->
+  <section id="view-settings" class="view">
+    <h2>⚙️ 설정</h2>
+    <div class="card form">
+      <label>OpenRouter API 키<input id="set-key" type="password" placeholder="sk-or-v1-…" autocomplete="off"></label>
+      <p class="muted">키는 이 브라우저에만 저장되고 외부로는 OpenRouter 요청에만 사용됩니다. 키 발급: openrouter.ai → Keys</p>
+      <label>모델<input id="set-model" type="text"></label>
+      <p class="muted">무료 모델은 이름 끝에 <code>:free</code>가 붙어 있어요. 분당·일일 호출 횟수 제한이 있습니다.</p>
+      <div class="row"><button id="save-settings" class="btn primary">저장</button><span id="settings-status" class="status"></span></div>
+    </div>
+    <div class="card">
+      <h3>저장 공간</h3>
+      <p id="usage" class="muted"></p>
+      <button id="reset-all" class="btn danger">모든 학습 데이터 지우기</button>
+    </div>
+  </section>
+
+  <!-- 문제 풀이 화면 (퀴즈·오답 복습·모의고사 공용) -->
+  <section id="view-player" class="view">
+    <div class="card player">
+      <div class="row space muted"><span id="p-title"></span><span id="p-progress"></span></div>
+      <div class="bar"><i id="p-bar"></i></div>
+      <p id="p-doc" class="tag"></p>
+      <h2 id="p-question"></h2>
+      <div id="p-options" class="options"></div>
+      <div id="p-feedback" class="feedback" hidden></div>
+      <div class="row space">
+        <button id="p-quit" class="btn ghost">그만하기</button>
+        <button id="p-next" class="btn primary" hidden>다음 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 결과 -->
+  <section id="view-result" class="view">
+    <div class="card center">
+      <h2 id="r-title">결과</h2>
+      <div id="r-score" class="big"></div>
+      <p id="r-msg"></p>
+      <div id="r-detail"></div>
+      <div class="row center-row">
+        <button class="btn primary" data-go="wrong">오답 노트 보기</button>
+        <button class="btn" data-go="study">학습으로 돌아가기</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="page-dialog">
+  <div class="dialog-body">
+    <div class="row space"><h3 id="pd-title"></h3><button class="btn ghost" id="pd-close">닫기</button></div>
+    <p id="pd-text" class="page-text"></p>
+  </div>
+</dialog>
+
+<script>if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
+<script src="js/verify.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
